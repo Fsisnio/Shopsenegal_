@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/dashboard-web/index.html" },
+    { "source": "/master.js", "destination": "/dashboard-web/master.js" },
+    { "source": "/(.*)", "destination": "/dashboard-web/$1" }
+  ]
+}
