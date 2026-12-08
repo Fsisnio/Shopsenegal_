@@ -1,0 +1,78 @@
+﻿Commande;Source;Date;Heure;Semaine (lundi);Mois;Client;Statut;Paiement;Mode de paiement;Articles;Parrainage;Agent;Montant (FCFA);Frais livraison payés (FCFA);Dépense livraison (FCFA);Marge livraison (FCFA);Incident;Commentaire
+o-1782075151899;appli;2026-06-21;;2026-06-15;2026-06;C01;retournee;rembourse;a_la_livraison;1;non;;;;;;;
+o-1782303225010;appli;2026-06-24;;2026-06-22;2026-06;C02;livree;paye;a_la_livraison;6;non;;;;;;;
+o-1782418293594;appli;2026-06-25;;2026-06-22;2026-06;C03;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1782486810695;appli;2026-06-26;;2026-06-22;2026-06;C04;livree;paye;a_la_livraison;6;non;;;;;;;
+o-1782829872102;appli;2026-06-30;;2026-06-29;2026-06;C05;livree;paye;a_la_livraison;8;non;;;;;;;
+o-1782837361880;appli;2026-06-30;;2026-06-29;2026-06;C06;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1782838557655;appli;2026-06-30;;2026-06-29;2026-06;C07;livree;paye;a_la_livraison;2;non;;;;;;;
+o-1782906906609;appli;2026-07-01;;2026-06-29;2026-07;C08;livree;paye;a_la_livraison;3;non;;;;;;;
+o-1783187588673;appli;2026-07-04;;2026-06-29;2026-07;C04;livree;paye;wave;4;non;;;;;;;
+o-1783344105165;appli;2026-07-06;;2026-07-06;2026-07;C02;livree;paye;a_la_livraison;5;non;;;;;;;
+o-1783612172475;appli;2026-07-09;;2026-07-06;2026-07;C09;livree;paye;wave;1;non;;;;;;;
+o-1784652847748;appli;2026-07-21;;2026-07-20;2026-07;C10;livree;paye;a_la_livraison;4;non;;;;;;;
+o-1784834938297;appli;2026-07-23;;2026-07-20;2026-07;C11;livree;paye;orange_money;2;oui;;;;;;;
+o-1784844505901;appli;2026-07-23;;2026-07-20;2026-07;C12;livree;paye;wave;18;non;;;;;;;
+o-1786355879998;appli;2026-08-10;;2026-08-10;2026-08;C13;livree;paye;wave;4;non;;;;;;;
+o-1786809449253;appli;2026-08-15;;2026-08-10;2026-08;C13;livree;paye;a_la_livraison;5;oui;;;;;;;
+o-1787498524571;appli;2026-08-23;;2026-08-17;2026-08;C14;livree;paye;a_la_livraison;5;non;;;;;;;
+o-1787754283853;appli;2026-08-26;;2026-08-24;2026-08;C03;livree;paye;a_la_livraison;12;non;;;;;;;
+o-1787764928617;appli;2026-08-26;;2026-08-24;2026-08;C15;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1788095710908;appli;2026-08-30;;2026-08-24;2026-08;C13;livree;paye;a_la_livraison;4;oui;;;;;;;
+o-1788364109830;appli;2026-09-02;;2026-08-31;2026-09;C10;livree;paye;a_la_livraison;15;non;;;;;;;
+o-1788460075943;appli;2026-09-03;;2026-08-31;2026-09;C03;livree;paye;a_la_livraison;5;non;;;;;;;
+o-1788967504275;appli;2026-09-09;;2026-09-07;2026-09;C16;livree;paye;a_la_livraison;4;non;;;;;;;
+o-1788967867298;appli;2026-09-09;;2026-09-07;2026-09;C16;livree;paye;a_la_livraison;4;non;;;;;;;
+o-1789740728323;appli;2026-09-18;;2026-09-14;2026-09;C13;livree;paye;a_la_livraison;1;oui;;;;;;;
+o-1790162090362;appli;2026-09-23;;2026-09-21;2026-09;C02;livree;paye;a_la_livraison;2;non;;;;;;;
+o-1790162373380;appli;2026-09-23;;2026-09-21;2026-09;C02;livree;paye;a_la_livraison;2;non;;;;;;;
+o-1790162737002;appli;2026-09-23;;2026-09-21;2026-09;C13;livree;paye;a_la_livraison;1;oui;;;;;;;
+o-1790162737007;appli;2026-09-23;;2026-09-21;2026-09;C13;livree;paye;a_la_livraison;1;oui;;;;;;;
+o-1790187691764;appli;2026-09-23;;2026-09-21;2026-09;C17;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1790239589245;appli;2026-09-24;;2026-09-21;2026-09;C18;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1790247648334;appli;2026-09-24;;2026-09-21;2026-09;C18;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1790247679966;appli;2026-09-24;;2026-09-21;2026-09;C18;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1790247816813;appli;2026-09-24;;2026-09-21;2026-09;C13;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1790265103875;appli;2026-09-24;;2026-09-21;2026-09;C06;livree;paye;a_la_livraison;3;non;;;;;;;
+o-1790278962051;appli;2026-09-24;;2026-09-21;2026-09;C19;livree;paye;a_la_livraison;3;non;;;;;;;
+o-1790412053899;appli;2026-09-26;;2026-09-21;2026-09;C12;livree;paye;a_la_livraison;18;non;;;;;;;
+o-1790453865774;appli;2026-09-26;;2026-09-21;2026-09;C20;livree;paye;a_la_livraison;7;non;;;;;;;
+o-1791225015125;appli;2026-10-05;;2026-10-05;2026-10;C21;livree;paye;a_la_livraison;4;non;;;;;;;
+o-1791306922325;appli;2026-10-06;;2026-10-05;2026-10;C10;livree;paye;a_la_livraison;13;non;;;;;;;
+o-1791644997582;appli;2026-10-10;;2026-10-05;2026-10;C22;livree;paye;a_la_livraison;3;non;;;;;;;
+o-1791646314076;appli;2026-10-10;;2026-10-05;2026-10;C23;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1791911193690;appli;2026-10-13;;2026-10-12;2026-10;C24;livree;paye;a_la_livraison;3;oui;;;;;;;
+o-1791914646084;appli;2026-10-13;;2026-10-12;2026-10;C03;livree;paye;a_la_livraison;3;non;;;;;;;
+o-1792162133515;appli;2026-10-16;;2026-10-12;2026-10;C25;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1792838549052;appli;2026-10-24;;2026-10-19;2026-10;C26;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1792841158721;appli;2026-10-24;;2026-10-19;2026-10;C03;livree;paye;a_la_livraison;5;non;;;;;;;
+o-1792845726568;appli;2026-10-24;;2026-10-19;2026-10;C24;livree;paye;a_la_livraison;2;non;;;;;;;
+o-1792972511827;appli;2026-10-25;;2026-10-19;2026-10;C27;livree;paye;a_la_livraison;3;non;;;;;;;
+o-1793004707791;appli;2026-10-26;;2026-10-26;2026-10;C26;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1793036349872;appli;2026-10-26;;2026-10-26;2026-10;C03;livree;paye;a_la_livraison;3;non;;;;;;;
+o-1793099361092;appli;2026-10-27;;2026-10-26;2026-10;C26;livree;paye;a_la_livraison;3;non;;;;;;;
+o-1793099793817;appli;2026-10-27;;2026-10-26;2026-10;C28;livree;paye;a_la_livraison;7;non;;;;;;;
+o-1793101202458;appli;2026-10-27;;2026-10-26;2026-10;C26;livree;paye;a_la_livraison;1;non;;;;;;;
+o-1793385797355;appli;2026-10-30;;2026-10-26;2026-10;C20;livree;paye;a_la_livraison;38;non;;;;;;;
+o-1793438700122;appli;2026-10-31;;2026-10-26;2026-10;C24;livree;paye;a_la_livraison;4;non;;;;;;;
+f-20261106115217;formulaire;2026-11-06;11:52;2026-11-02;2026-11;Kb3e232;livree;paye;;;;Jeff;3000;1000;1300;-300;;"Nombreux trajets dans les supermarchés de Thiès ; client exigeant sur les articles, livré à temps."
+f-20261108150413;formulaire;2026-11-08;15:04;2026-11-02;2026-11;K9082e2;livree;paye;;;;Betty;18245;1000;800;200;client_demenage;Client déménagé : 300 F de transport en plus versés au livreur.
+f-20261108191938;formulaire;2026-11-08;19:19;2026-11-02;2026-11;K009fbd;refusee;non_paye;;;;Betty;0;0;500;-500;refus_commande;"Commande de 3 articles dont un seul disponible ; la cliente a refusé de payer la livraison ; 500 F de transport payés."
+f-20261111011422;formulaire;2026-11-11;01:14;2026-11-09;2026-11;K9b7f91;livree;paye;;;;Jeff;2336;1000;1500;-500;;Commande urgente : médicament pour enfant en pharmacie, livré à Grand Standing.
+f-20261112075333;formulaire;2026-11-12;07:53;2026-11-09;2026-11;K320615;livree;paye;;;;Jeff;9926;1000;1200;-200;telephone_eteint;"Téléphone Shop Sénégal éteint en plein achats à Auchan ; cliente indulgente."
+f-20261113113916;formulaire;2026-11-13;11:39;2026-11-09;2026-11;Kb3e232;livree;paye;;;;Jeff;1590;1000;1300;-300;telephone_repare;"Téléphone réparé après la livraison ; passation de service à midi ; client satisfait."
+f-20261114124534;formulaire;2026-11-14;12:45;2026-11-09;2026-11;Kfb2c54;livree;paye;;;;Betty;9500;1000;600;400;;Cliente mécontente : viande trop grasse.
+f-20261116165459;formulaire;2026-11-16;16:54;2026-11-16;2026-11;Kb105e6;livree;paye;especes;;;Jeff;13750;1000;300;700;reliquat_250;Reliquat de 250 F dû à la cliente sur 15 000 F reçus en liquide.
+f-20261118142841;formulaire;2026-11-18;14:28;2026-11-16;2026-11;K8a41ff;livree;paye;;;;Jeff;2000;1000;1300;-300;;RAS
+f-20261127081332;formulaire;2026-11-27;08:13;2026-11-23;2026-11;K320615;livree;paye;;;;Jeff;9241;1000;1355;-355;;RAS
+f-20261127130030;formulaire;2026-11-27;13:00;2026-11-23;2026-11;K320615;livree;paye;especes;;;Betty;4420;1000;600;400;;Paiement en espèces.
+f-20261127173657;formulaire;2026-11-27;17:36;2026-11-23;2026-11;K9816c5;livree;paye;;;;Betty;4616;1000;600;400;transport_journee;500 F pris pour le transport de la journée (plafond rappelé : 500 F).
+f-20261128164819;formulaire;2026-11-28;16:48;2026-11-23;2026-11;K62097a;livree;paye;;;;Betty;12480;1000;1800;-800;multi_magasins;"3 Coca commandés, 1 seul acheté ; 1 800 F de transport (quincaillerie, Cayor, Auchan)."
+f-20261201195447;formulaire;2026-12-01;19:54;2026-11-30;2026-12;K320615;livree;paye;;;;Jeff;29929;1000;1000;0;;RAS
+f-20261203131036;formulaire;2026-12-03;13:10;2026-11-30;2026-12;K31c4bc;livree;paye;;;;Jeff;8900;1000;900;100;;RAS
+f-20261203152500;formulaire;2026-12-03;15:25;2026-11-30;2026-12;K4b5568;livree;paye;;;;Jeff;19350;1000;1000;0;liquidite_marche;"Liste de courses sur le marché, prix imposés par le client ; liquidité insuffisante, paiement électronique non accepté partout ; à revoir en plénière (fonds de roulement)."
+f-20261204224106;formulaire;2026-12-04;22:41;2026-11-30;2026-12;K29fb9e;livree;paye;;;;Betty;12155;1000;500;500;;
+f-20261205172755;formulaire;2026-12-05;17:27;2026-11-30;2026-12;K9082e2;livree;paye;;;;Betty;19893;1000;500;500;;
+f-20261206000000;formulaire;2026-12-06;;2026-11-30;2026-12;N-form-20261206-19;livree;paye;;;;Betty;9450;1000;2000;-1000;transport_taxi_lourd;10 bidons d'eau de 10 L : 2 000 F de transport en taxi (poids des bidons, domicile éloigné).
+f-20261208000000;formulaire;2026-12-08;;2026-12-07;2026-12;K505fd7;livree;paye;;;;Jeff;35700;2142;2500;-358;livraison_thies_azur_depot_om;Lieu distant (Thiès Azur, hors centre-ville). Caisse ShopSénégal insuffisante pour les courses : M. Zeus a renforcé par un dépôt OM de 15 000 F.
+f-20261208000000-2;formulaire;2026-12-08;;2026-12-07;2026-12;Ka4aa51;livree;paye;;;;Jeff;9900;1000;1800;-800;livraison_thies_azur;Idem, lieu de livraison distant du centre-ville : Thiès Azur.

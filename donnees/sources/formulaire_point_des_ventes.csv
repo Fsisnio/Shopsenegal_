@@ -1,0 +1,22 @@
+Horodateur,Nom de l'agent,Téléphone du client (WhatsApp),Montant total de la commande,Frais de livraison payé par le client,Dépense pour livrer,Commentaire (résumé),Incident,Mode de paiement
+11/6/2026 11:52:17,Jeff,777533048,3000,1000,1300,"Nombreux trajets dans les supermarchés de Thiès ; client exigeant sur les articles, livré à temps.",,
+11/8/2026 15:04:13,Betty,775972315,18245,1000,800,Client déménagé : 300 F de transport en plus versés au livreur.,client_demenage,
+11/8/2026 19:19:38,Betty,762603103,0,0,500,Commande de 3 articles dont un seul disponible ; la cliente a refusé de payer la livraison ; 500 F de transport payés.,refus_commande,
+11/11/2026 1:14:22,Jeff,776056278,2336,1000,1500,"Commande urgente : médicament pour enfant en pharmacie, livré à Grand Standing.",,
+11/12/2026 7:53:33,Jeff,781466410,9926,1000,1200,Téléphone Shop Sénégal éteint en plein achats à Auchan ; cliente indulgente.,telephone_eteint,
+11/13/2026 11:39:16,Jeff,777533048,1590,1000,1300,Téléphone réparé après la livraison ; passation de service à midi ; client satisfait.,telephone_repare,
+11/14/2026 12:45:34,Betty,777102307,9500,1000,600,Cliente mécontente : viande trop grasse.,,
+11/16/2026 16:54:59,Jeff,778639295,13750,1000,300,Reliquat de 250 F dû à la cliente sur 15 000 F reçus en liquide.,reliquat_250,especes
+11/18/2026 14:28:41,Jeff,775333083,2000,1000,1300,RAS,,
+11/27/2026 8:13:32,Jeff,781466410,9241,1000,1355,RAS,,
+11/27/2026 13:00:30,Betty,781466410,4420,1000,600,Paiement en espèces.,,especes
+11/27/2026 17:36:57,Betty,22997545754,4616,1000,600,500 F pris pour le transport de la journée (plafond rappelé : 500 F).,transport_journee,
+11/28/2026 16:48:19,Betty,774650844,12480,1000,1800,"3 Coca commandés, 1 seul acheté ; 1 800 F de transport (quincaillerie, Cayor, Auchan).",multi_magasins,
+12/1/2026 19:54:47,Jeff,781466410,29929,1000,1000,RAS,,
+12/3/2026 13:10:36,Jeff,774706678,8900,1000,900,RAS,,
+12/3/2026 15:25:00,Jeff,775689064,19350,1000,1000,"Liste de courses sur le marché, prix imposés par le client ; liquidité insuffisante, paiement électronique non accepté partout ; à revoir en plénière (fonds de roulement).",liquidite_marche,
+12/4/2026 22:41:06,Betty,775143332,12155,1000,500,,,
+12/5/2026 17:27:55,Betty,775972315,19893,1000,500,,,
+12/6/2026,Betty,,9450,1000,2000,"10 bidons d'eau de 10 L : 2 000 F de transport en taxi (poids des bidons, domicile éloigné).",transport_taxi_lourd,
+12/8/2026,Jeff,773274474,35700,2142,2500,"Lieu distant (Thiès Azur, hors centre-ville). Caisse ShopSénégal insuffisante pour les courses : M. Zeus a renforcé par un dépôt OM de 15 000 F.",livraison_thies_azur_depot_om,
+12/8/2026,Jeff,2250141200685,9900,1000,1800,"Idem, lieu de livraison distant du centre-ville : Thiès Azur.",livraison_thies_azur,

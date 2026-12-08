@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Sénégal — Tableau de bord</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="master.js"></script>
+<style>
+  :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8fa; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; --info:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 1140px; margin: 0 auto; padding: 28px 24px 48px; }
+  h1 { margin: 0; font-size: 28px; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 0 0 8px; }
+  section { margin-top: 36px; }
+  .head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .pill { font-size:12px; padding:3px 10px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); }
+  .pill.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  .grid3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:16px; }
+  .grid4 { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+  @media (max-width: 800px) { .grid2, .grid3, .grid4 { grid-template-columns: 1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card .cap { font-size:13px; font-weight:600; margin-bottom:10px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .stat .v { font-size: 24px; font-weight: 700; }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .stat.success .v { color: var(--ok); } .stat.warning .v { color: var(--warn); }
+  .stat.danger .v { color: var(--bad); } .stat.info .v { color: var(--info); }
+  .callout { border-left: 4px solid var(--info); background:#fff; border-radius:8px; padding:12px 16px; margin: 16px 0; font-size:14px; line-height:1.55; }
+  .callout b.t { display:block; margin-bottom:4px; }
+  .callout.warning { border-color: var(--warn); } .callout.info { border-color: var(--info); }
+  .chart { position: relative; height: 230px; }
+  .chart.tall { height: 300px; }
+  table { width:100%; border-collapse: collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:13px; margin: 10px 0 16px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  td.left, th.left { text-align:left; }
+  th { background:#f3f4f6; font-weight:600; font-size:12px; color:#374151; }
+  tr.total td { font-weight:700; background:#f9fafb; }
+  tr.warn td { background:#fffbeb; } tr.ok td { background:#f0fdf4; }
+  td.s-ok { color: var(--ok); font-weight:700; } td.s-ko { color: var(--bad); font-weight:700; }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding: 12px 16px; margin-top: 24px; }
+  summary { cursor:pointer; font-weight:600; }
+  footer { margin-top: 40px; font-size: 12px; color: var(--muted); line-height: 1.6; border-top: 1px solid var(--line); padding-top: 14px; }
+  .sep { border:0; border-top:1px solid var(--line); margin: 36px 0 0; }
+  #erreur { display:none; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:12px 16px; border-radius:8px; margin-bottom:16px; }
+  .nav {
+    position: sticky; top: 0; z-index: 20; display: flex; gap: 4px; flex-wrap: wrap;
+    background: rgba(247,248,250,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); margin: 20px 0 0; padding: 10px 0 8px;
+  }
+  .nav button {
+    appearance: none; border: 1px solid transparent; background: transparent;
+    color: var(--muted); font: inherit; font-size: 13px; font-weight: 600;
+    padding: 8px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .nav button:hover { color: var(--ink); background: #fff; border-color: var(--line); }
+  .nav button.active { color: #fff; background: var(--ink); border-color: var(--ink); }
+  .panel { display: none; margin-top: 20px; }
+  .panel.active { display: block; }
+  .panel > h2 { margin-top: 0; }
+  .panel .sep { display: none; }
+  section { margin-top: 0; }
+</style>
+</head>
+<body>
+<main>
+
+<div id="erreur">Données introuvables : lance <code>python3 donnees/build_master.py</code> pour générer <code>master.js</code>.</div>
+
+<header>
+  <div class="head">
+    <h1>Shop Sénégal</h1>
+    <span class="pill active">Thiès</span>
+    <span class="pill" data-tpl>Juin → {{fin_court}}</span>
+    <span class="pill" data-tpl>Base unique · {{n_commandes}} commandes</span>
+  </div>
+  <p class="muted" style="font-size:15px; color:#374151" data-tpl>Tableau de bord commandes et recettes — {{debut_long}} — {{fin_long}}</p>
+  <p class="muted" data-tpl>Responsable : Mr Sepero FALDE / Équipe terrain · Pilote SpparoW · Une seule base (donnees/master.xlsx) fusionne l'appli ({{app_n}} commandes, jusqu'au 31/10), le formulaire « Point des ventes » ({{form_n}} saisies, depuis le 06/11), l'Excel de recettes et le relevé flash · Généré le {{genere_le}}</p>
+</header>
+
+<div class="callout info" data-tpl>
+  <b class="t">Base unique — données au {{fin_court}}</b>
+  Chaque chiffre de cette page est calculé à partir de la même table de commandes : {{app_n}} commandes de l'appli (juin–octobre) et {{form_n}} saisies du formulaire (novembre–décembre : {{form_paid}} payées, {{form_refus}} refusée). Les périodes ne se chevauchent pas, donc aucune commande n'est comptée deux fois.
+  Trou dans les données : aucune donnée du 1er au 5 novembre, ni dans l'appli (export arrêté au 31/10), ni dans le formulaire (première saisie le 06/11).
+  Juin et juillet sont regroupés pour les recettes, car le relevé flash (24/06–10/07) couvre les deux mois. Les 5 commandes du relevé déjà présentes dans l'Excel de juillet ne sont comptées qu'une fois.
+</div>
+
+
+<nav class="nav" id="menu" role="tablist" aria-label="Sections du tableau de bord">
+  <button type="button" role="tab" class="active" data-tab="vue" aria-selected="true">Vue d'ensemble</button>
+  <button type="button" role="tab" data-tab="mensuel" aria-selected="false">Mensuel</button>
+  <button type="button" role="tab" data-tab="formulaire" aria-selected="false">Formulaire</button>
+  <button type="button" role="tab" data-tab="semaines" aria-selected="false">Semaines</button>
+  <button type="button" role="tab" data-tab="clients" aria-selected="false">Clients</button>
+  <button type="button" role="tab" data-tab="habitudes" aria-selected="false">Habitudes</button>
+  <button type="button" role="tab" data-tab="rentabilite" aria-selected="false">Rentabilité</button>
+  <button type="button" role="tab" data-tab="donnees" aria-selected="false">Données</button>
+</nav>
+
+<div class="panel active" id="tab-vue" role="tabpanel">
+  <div class="grid4">
+    <div class="stat success"><div class="v" data-s="recettes"></div><div class="l">Recettes juin–<span data-s="fin_court"></span> (FCFA)</div></div>
+    <div class="stat"><div class="v" data-s="panier"></div><div class="l">Panier moyen (FCFA)</div></div>
+    <div class="stat"><div class="v" data-s="cmd_jour"></div><div class="l">Commandes livrées / jour</div></div>
+    <div class="stat info"><div class="v" data-s="clients"></div><div class="l">Clients distincts (estimation)</div></div>
+  </div>
+  <div class="grid4" style="margin-top:12px">
+    <div class="stat"><div class="v" data-s="recues"></div><div class="l">Commandes reçues</div></div>
+    <div class="stat success"><div class="v" data-s="livrees"></div><div class="l">Livrées et payées · 1 retournée (appli), 1 refusée (formulaire)</div></div>
+    <div class="stat warning"><div class="v" data-s="marge_livraison"></div><div class="l">Marge de livraison nov.–déc. (FCFA)</div></div>
+    <div class="stat warning"><div class="v" data-s="fin_de_mois"></div><div class="l">Commandes passées en fin de mois (appli)</div></div>
+  </div>
+  <section style="margin-top:28px">
+    <h2>Synthèse</h2>
+    <div class="grid3" data-tpl>
+      <div class="card"><div class="cap">Croissance</div>Octobre reste le meilleur mois ({{oct_rec}} FCFA, {{oct_cmd}} commandes). Novembre : {{nov_cmd}} commandes en {{nov_jours}} jours saisis ({{nov_rythme}} par jour). Les {{dec_jours}} premiers jours de décembre font {{dec_cmd}} commandes et {{dec_montant}} FCFA, {{dec_vs_nov}} novembre entier ({{nov_montant}} FCFA).</div>
+      <div class="card"><div class="cap">Comportement</div>Panier en hausse sur le formulaire : {{form_panier}} FCFA, contre {{panier_juin_oct}} sur juin–octobre. Dans l'appli, les clients commandent surtout en fin de mois ({{fin_de_mois}}) et paient à la livraison ({{part_livraison}} %).</div>
+      <div class="card"><div class="cap">À surveiller</div>Marge de livraison de {{marge_livraison}} FCFA sur {{form_paid}} commandes : les courses dans plusieurs magasins et les paiements en liquide au marché coûtent cher. Saisir le montant de chaque commande dans l'appli, et revoir le forfait de livraison.</div>
+    </div>
+  </section>
+</div>
+
+<div class="panel" id="tab-mensuel" role="tabpanel" hidden>
+  <section>
+    <h2>Évolution mensuelle</h2>
+    <p class="muted">Commandes : appli jusqu'à octobre, formulaire pour novembre et décembre · Recettes : Excel, relevé flash, puis formulaire · Panier moyen = recettes ÷ commandes livrées de la même période</p>
+    <div class="grid2">
+      <div class="card"><div class="cap">Recettes par période (FCFA)</div><div class="chart"><canvas id="cRecettes"></canvas></div><p class="muted" data-tpl>Octobre = {{oct_part}} % des recettes depuis juin</p></div>
+      <div class="card"><div class="cap">Panier moyen par période (FCFA)</div><div class="chart"><canvas id="cPanier"></canvas></div><p class="muted" data-tpl>Octobre tiré par une commande de 38 articles le 30/10 · Décembre ({{dec_jours}} jours) tiré par une commande de 35 700 FCFA le 8</p></div>
+      <div class="card"><div class="cap">Commandes livrées par mois</div><div class="chart"><canvas id="cCmdMois"></canvas></div><p class="muted">Juin compté à partir de la première commande (21/06) · Novembre : commandes du 6 au 28 seulement</p></div>
+      <div class="card"><div class="cap">Commandes moyennes par jour, par mois</div><div class="chart"><canvas id="cCmdJour"></canvas></div><p class="muted" data-tpl>Livrées ÷ jours du mois · Novembre sur 30 jours (1–5 nov. sans donnée) · Décembre sur {{dec_jours}} jours</p></div>
+    </div>
+    <div data-table="mensuel"></div>
+    <div data-table="recettes"></div>
+  </section>
+</div>
+
+<div class="panel" id="tab-formulaire" role="tabpanel" hidden>
+  <section>
+    <h2 data-tpl>Novembre – {{dec_jours}} décembre (formulaire)</h2>
+    <p class="muted" data-tpl>Source : formulaire « Point des ventes » · {{form_n}} saisies : {{form_paid}} commandes payées et {{form_refus}} refusée (0 FCFA) · Pas de coût d'achat dans le formulaire : seules les dépenses de livraison sont suivies</p>
+    <div class="grid4">
+      <div class="stat info"><div class="v" data-s="form_cmd"></div><div class="l">Commandes payées</div></div>
+      <div class="stat success"><div class="v" data-s="form_montant"></div><div class="l">Montant des commandes (FCFA)</div></div>
+      <div class="stat"><div class="v" data-s="form_panier"></div><div class="l">Panier moyen (FCFA)</div></div>
+      <div class="stat warning"><div class="v" data-s="marge_livraison"></div><div class="l">Marge de livraison (FCFA)</div></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><div class="cap">Panier moyen par semaine (FCFA)</div><div class="chart"><canvas id="cPanierSem"></canvas></div><p class="muted" data-tpl>Semaines du lundi · dernière semaine : {{dec_jours}} décembre · aucune saisie les 29 et 30/11</p></div>
+      <div class="card"><div class="cap">Frais de livraison et dépenses (FCFA)</div><div class="chart"><canvas id="cFrais"></canvas></div><p class="muted" data-tpl>Novembre : {{nov_dep}} FCFA de dépenses, dont 500 pour la commande refusée du 08/11 · Décembre : {{dec_marge}} FCFA</p></div>
+    </div>
+    <div data-table="periode_form"></div>
+    <div data-table="agents"></div>
+    <div class="callout warning" data-tpl><b class="t">Marge de livraison négative</b>
+      Novembre : {{nov_marge}} ({{nov_dep}} de dépenses pour {{nov_frais}} de frais). Décembre : {{dec_marge}}, dont deux livraisons à Thiès Azur hors centre-ville. Causes aussi citées : courses dans plusieurs magasins et liquidité insuffisante au marché.
+    </div>
+    <div class="callout info"><b class="t">Autres points relevés</b>
+      Une commande refusée le 08/11 (3 articles, un seul disponible) : la cliente a refusé de payer la livraison, et Betty a payé 500 FCFA de transport. Un reliquat de 250 FCFA reste dû à une cliente (16/11). Une cliente a déménagé pendant la livraison (+300 FCFA). Le 06/12 : taxi 2 000 F pour 10 bidons. Le 08/12 : Thiès Azur ; dépôt OM de 15 000 F par M. Zeus (renfort de caisse, hors recettes).
+    </div>
+  </section>
+</div>
+
+<div class="panel" id="tab-semaines" role="tabpanel" hidden>
+  <section>
+    <h2>Évolution par semaine</h2>
+    <p class="muted">Commandes livrées par semaine, du lundi au dimanche · Appli jusqu'à la semaine du 26/10, formulaire ensuite · L'appli n'enregistre pas le montant de chaque commande : son panier est mesuré en articles</p>
+    <div class="grid2">
+      <div class="card"><div class="cap">Commandes livrées par semaine</div><div class="chart tall"><canvas id="cSemCmd"></canvas></div><p class="muted" data-tpl>Pic de {{pic_cmd}} commandes la semaine du {{pic_sem}} · {{sem_vides}} semaines sans commande dans l'appli</p></div>
+      <div class="card"><div class="cap">Articles par commande, par semaine (appli)</div><div class="chart tall"><canvas id="cSemArt"></canvas></div><p class="muted">Produits différents par panier · 0 = semaine sans commande · Non disponible pour le formulaire</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="panel" id="tab-clients" role="tabpanel" hidden>
+  <section>
+    <h2>Clients</h2>
+    <p class="muted" data-tpl>{{clients}} clients distincts (estimation) : {{appli_clients}} codes anonymes de l'appli et {{nouveaux_form}} nouveaux clients au formulaire (dont 1 sans commande payée, 1 saisie sans numéro) · Les autres clients du formulaire étaient déjà dans l'Excel · Les numéros de téléphone ne figurent que dans les top clients</p>
+    <div class="grid2">
+      <div class="card"><div class="cap">Top clients par nombre de commandes (appli)</div><div class="chart tall"><canvas id="cTopCmd"></canvas></div><p class="muted">Appli, juin–octobre · Codes anonymes</p></div>
+      <div class="card"><div class="cap">Top clients par recettes (juin–<span data-s="fin_court"></span>)</div><div class="chart tall"><canvas id="cTopRec"></canvas></div><p class="muted">Numéro · nom · Excel (juil.–sept.), relevé flash et formulaire · Octobre sans détail par client</p></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div>
+        <h3>Top clients du formulaire (nov.–déc.)</h3>
+        <div data-table="top_form"></div>
+        <p class="muted" data-tpl>{{payeurs}} clients ont payé, dont {{recurrents_form}} ont commandé plus d'une fois</p>
+      </div>
+      <div class="card"><div class="cap">Clients actifs par mois</div><div class="chart"><canvas id="cClients"></canvas></div><p class="muted">Clients avec au moins une commande reçue dans le mois · Octobre : 8 nouveaux clients (appli)</p></div>
+    </div>
+    <div class="card" style="margin-top:16px; max-width: 520px">
+      <div class="cap">Fidélité (appli, 28 clients)</div>
+      <div class="chart" style="height:220px"><canvas id="cFidelite"></canvas></div>
+      <p class="muted" data-tpl>Les {{recurrents_app}} récurrents passent {{cmd_recurrents}} commandes sur {{app_n}} ({{part_recurrents}} %)</p>
+    </div>
+  </section>
+</div>
+
+<div class="panel" id="tab-habitudes" role="tabpanel" hidden>
+  <section>
+    <h2>Habitudes d'achat (appli)</h2>
+    <div class="grid3">
+      <div class="card"><div class="cap">Moment du mois</div><div class="chart"><canvas id="cMoment"></canvas></div><p class="muted" data-tpl>{{fin_de_mois}} des commandes en fin de mois</p></div>
+      <div class="card"><div class="cap">Mode de paiement</div><div class="chart"><canvas id="cPaiement"></canvas></div><p class="muted" data-tpl>{{part_livraison}} % paient à la livraison</p></div>
+      <div class="card">
+        <div class="cap">Parrainage et panier</div>
+        <div class="stat" style="margin-bottom:10px"><div class="v" data-s="parrainage"></div><div class="l">Commandes avec parrainage (<span data-s="parrainage_pct"></span>)</div></div>
+        <div class="stat" style="margin-bottom:10px"><div class="v" data-s="articles"></div><div class="l">Produits différents par commande</div></div>
+        <div class="stat"><div class="v" data-s="quantite_export"></div><div class="l">Quantité moyenne de produits (export)</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="panel" id="tab-rentabilite" role="tabpanel" hidden>
+  <section>
+    <h2>Rentabilité</h2>
+    <p class="muted">Hypothèses par défaut de l'export de l'appli du 02/11/2026 : dépenses 290 000 FCFA par mois · gain de 1 000 FCFA par commande sous 20 000 FCFA, 6 % au-delà · croissance de 25 % par mois. Une projection, pas une prévision.</p>
+    <div class="grid4">
+      <div class="stat"><div class="v">1 040</div><div class="l">Gain moyen par commande (FCFA)</div></div>
+      <div class="stat warning"><div class="v">279</div><div class="l">Commandes / mois pour couvrir les dépenses</div></div>
+      <div class="stat danger"><div class="v">−271 280</div><div class="l">Résultat d'octobre (FCFA)</div></div>
+      <div class="stat info"><div class="v">nov. 2027</div><div class="l">Rentabilité estimée (−2,2 M cumulés)</div></div>
+    </div>
+    <div class="callout warning"><b class="t">Écart à combler</b>Octobre : 18 commandes pour 279 nécessaires, soit 15 fois moins. Le levier principal est le volume, puis le gain par commande.</div>
+    <div class="callout info" data-tpl><b class="t">Ce que montre le formulaire</b>Sur novembre–décembre, les frais de livraison (1 000 FCFA par commande) ne couvrent pas les dépenses : {{tot_frais}} FCFA perçus pour {{tot_dep}} dépensés. Le gain de 1 000 FCFA par commande supposé ci-dessus n'est pas constaté sur cette période.</div>
+  </section>
+</div>
+
+<div class="panel" id="tab-donnees" role="tabpanel" hidden>
+  <section>
+    <h2>Données et contrôles</h2>
+    <p class="muted" data-tpl>La base (donnees/master.xlsx) a été comparée à chaque chiffre publié avant la fusion : {{ctl_ok}} contrôles sur {{ctl_n}} identiques.</p>
+    <div data-table="controles"></div>
+    <h3 style="margin-top:20px">Limites connues</h3>
+    <div data-table="qualite"></div>
+    <details open style="margin-top:24px">
+      <summary>Relevé flash : 9 commandes et trésorerie (24/06 – 10/07)</summary>
+      <div class="grid4" style="margin:14px 0">
+        <div class="stat success"><div class="v">67 788</div><div class="l">Recettes (FCFA)</div></div>
+        <div class="stat"><div class="v">63 052</div><div class="l">Coûts (FCFA)</div></div>
+        <div class="stat success"><div class="v">4 736</div><div class="l">Marge nette (7 %)</div></div>
+        <div class="stat"><div class="v">+4 516</div><div class="l">Trésorerie 30 000 → 34 516</div></div>
+      </div>
+      <div data-table="flash"></div>
+    </details>
+  </section>
+</div>
+
+<footer data-tpl>
+  Montants en FCFA XOF · Données au {{fin_court}} · Appli : 21/06–31/10 · Formulaire : 06/11–{{fin_jj}} · {{jours}} jours sur la période, dont 1–5 nov. sans donnée (ni appli, ni formulaire) · Recettes = montants des commandes, hors frais de livraison · Recettes de l'Excel saisies à la main : août et septembre comptent moins de lignes que l'appli (4 contre 6, 16 contre 18) · L'export de l'appli calcule un panier de 10 049 FCFA sur juillet–octobre seulement
+</footer>
+
+</main>
+
+<script>
+(function () {
+  if (typeof MASTER === "undefined") { document.getElementById("erreur").style.display = "block"; return; }
+  const A = MASTER.agg;
+  const fmt = (n) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
+  const sgn = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n));
+  const dec = (x, nd = 2) => x.toFixed(nd).replace(".", ",");
+  const jj = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
+  const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  const longDate = (iso) => parseInt(iso.slice(8, 10), 10) + " " + MOIS[parseInt(iso.slice(5, 7), 10) - 1] + " " + iso.slice(0, 4);
+
+  // ---- valeurs dérivées de la base ----
+  const orders = MASTER.commandes;
+  const app = orders.filter((o) => o.source === "appli");
+  const form = orders.filter((o) => o.source === "formulaire");
+  const formPaid = form.filter((o) => o.statut === "livree");
+  const novDays = form.filter((o) => o.mois === "2026-11").map((o) => parseInt(o.date.slice(8, 10), 10));
+  const novSpan = Math.max(...novDays) - Math.min(...novDays) + 1;
+  const P = A.periodes, F = A.formulaire, S = A.semaines, T = A.tables;
+  const picIdx = S.livrees.indexOf(Math.max(...S.livrees));
+  const appWeeks = S.livrees.slice(0, S.articles_appli.length);
+  const pay = A.habitudes.paiement.data;
+  const v = Object.assign({}, A.stats, {
+    fin_court: jj(A.periode.fin) + "/" + A.periode.fin.slice(0, 4), fin_jj: jj(A.periode.fin), dec_jours: parseInt(A.periode.fin.slice(8, 10), 10),
+    dec_vs_nov: P.recettes[5] > P.recettes[4] ? "plus que" : P.recettes[5] > 0.95 * P.recettes[4] ? "presque autant que" : "moins que", debut_long: longDate(A.periode.debut), fin_long: longDate(A.periode.fin),
+    n_commandes: orders.length, app_n: app.length, form_n: form.length, form_paid: formPaid.length,
+    form_refus: form.length - formPaid.length, genere_le: MASTER.genere_le, jours: A.periode.jours,
+    oct_part: Math.round(100 * P.recettes[3] / A.kpi.recettes), oct_rec: fmt(P.recettes[3]), oct_cmd: P.livrees[3],
+    nov_dep: fmt(F.depenses[0]), nov_frais: fmt(F.frais[0]), nov_marge: sgn(F.frais[0] - F.depenses[0]),
+    dec_marge: sgn(F.frais[1] - F.depenses[1]), tot_frais: fmt(F.frais[0] + F.frais[1]), tot_dep: fmt(F.depenses[0] + F.depenses[1]),
+    pic_cmd: Math.max(...S.livrees), pic_sem: S.labels[picIdx], sem_vides: appWeeks.filter((x) => x === 0).length,
+    appli_clients: A.clients.appli, nouveaux_form: A.clients.nouveaux_formulaire, payeurs: F.payeurs, recurrents_form: F.recurrents,
+    recurrents_app: A.clients.fidelite.recurrents, cmd_recurrents: A.clients.fidelite.cmd_recurrents,
+    part_recurrents: Math.round(100 * A.clients.fidelite.cmd_recurrents / app.length),
+    part_livraison: Math.round(100 * pay[0] / pay.reduce((a, b) => a + b, 0)),
+    nov_cmd: P.livrees[4], nov_jours: novSpan, nov_rythme: dec(P.livrees[4] / novSpan), dec_cmd: P.livrees[5],
+    dec_montant: fmt(P.recettes[5]), nov_montant: fmt(P.recettes[4]), panier_juin_oct: fmt(A.kpi.recettes_juin_oct / (A.kpi.livrees - formPaid.length)),
+    ctl_n: MASTER.controles.length, ctl_ok: MASTER.controles.filter((c) => c.statut === "OK").length,
+  });
+
+  document.querySelectorAll("[data-s]").forEach((n) => { n.textContent = v[n.dataset.s] ?? "?"; });
+  document.querySelectorAll("[data-tpl]").forEach((n) => { n.innerHTML = n.innerHTML.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in v ? v[k] : "?")); });
+
+  // ---- tableaux ----
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  function table(spec, leftCols) {
+    const left = new Set(leftCols || []);
+    const th = spec.headers.map((h, i) => `<th class="${left.has(i) ? "left" : ""}">${esc(h)}</th>`).join("");
+    const rows = spec.rows.map((r, i) => `<tr class="${(spec.tones || [])[i] || ""}">` + r.map((c, j) => `<td class="${left.has(j) ? "left" : ""}">${esc(c)}</td>`).join("") + "</tr>").join("");
+    return `<table><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  const short = (x) => { const s = Array.isArray(x) ? x.join(", ") : String(x); return s.length > 70 ? s.slice(0, 67) + "…" : s; };
+  const ctl = {
+    headers: ["Contrôle", "Base", "Avant fusion", "Statut", "Explication"],
+    rows: MASTER.controles.map((c) => [c.controle, short(c.base), short(c.tableau_de_bord), c.statut, c.explication]),
+    tones: MASTER.controles.map((c) => (c.statut === "OK" ? "" : "warn")),
+  };
+  const qual = { headers: ["Sujet", "Détail"], rows: MASTER.qualite.map((q) => [q.sujet, q.detail]) };
+  const specs = { mensuel: [T.mensuel], recettes: [T.recettes, [4]], periode_form: [T.periode_form], agents: [T.agents], top_form: [T.top_form], flash: [T.flash, [6]], controles: [ctl, [0, 4]], qualite: [qual, [0, 1]] };
+  document.querySelectorAll("[data-table]").forEach((n) => { const [s, l] = specs[n.dataset.table]; n.innerHTML = table(s, l); });
+
+  // ---- graphiques ----
+  Chart.register(ChartDataLabels);
+  Chart.defaults.font.family = "system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+  Chart.defaults.color = "#374151";
+  Chart.defaults.plugins.datalabels.display = false;
+  const C = { ok: "#15803d", info: "#1d4ed8", warn: "#b45309", neutral: "#9ca3af", ref: "#6b7280" };
+  const ref = (label, value, n) => ({ type: "line", label: "moyenne " + label, data: Array(n).fill(value), borderColor: C.ref, borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, datalabels: { display: false } });
+  function opts({ horizontal = false, values = false, suffix = "", legend = false } = {}) {
+    return {
+      responsive: true, maintainAspectRatio: false, indexAxis: horizontal ? "y" : "x",
+      plugins: {
+        legend: { display: legend, labels: { filter: (it) => !it.text.startsWith("moyenne") } },
+        datalabels: { display: values, anchor: "end", align: horizontal ? "end" : "top", color: "#111827", font: { size: 11, weight: "600" },
+          formatter: (x) => (typeof x === "number" ? (Number.isInteger(x) ? fmt(x) : String(x).replace(".", ",")) : x) + suffix },
+        tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y ?? c.parsed.x)}${suffix}` } },
+      },
+      scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: "#f1f5f9" } } },
+    };
+  }
+  const bar = (id, labels, datasets, o) => new Chart(document.getElementById(id), { type: "bar", data: { labels, datasets }, options: opts(o) });
+  const line = (id, labels, datasets, o) => new Chart(document.getElementById(id), { type: "line", data: { labels, datasets: datasets.map((d) => ({ tension: 0.3, pointRadius: 4, ...d })) }, options: opts(o) });
+  const donut = (id, labels, data, colors, pos) => new Chart(document.getElementById(id), { type: "doughnut", data: { labels, datasets: [{ data, backgroundColor: colors }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: pos }, datalabels: { display: false } } } });
+
+  const M = A.mois;
+  bar("cRecettes", P.labels, [{ label: "Recettes", data: P.recettes, backgroundColor: C.ok }], { values: true, suffix: " F" });
+  line("cPanier", P.labels, [{ label: "Panier moyen", data: P.panier, borderColor: C.ok, backgroundColor: "rgba(21,128,61,0.12)", fill: true }, ref(fmt(A.kpi.panier), A.kpi.panier, P.labels.length)], { values: true, suffix: " F", legend: true });
+  bar("cCmdMois", M.labels, [{ label: "Commandes livrées", data: M.livrees, backgroundColor: C.info }], { values: true });
+  line("cCmdJour", M.labels, [{ label: "Commandes / jour", data: M.cmd_jour, borderColor: C.info, backgroundColor: "rgba(29,78,216,0.10)", fill: true }, ref(dec(A.kpi.cmd_jour), A.kpi.cmd_jour, M.labels.length)], { values: true, legend: true });
+
+  bar("cPanierSem", F.semaines, [{ label: "Panier moyen", data: F.panier_semaine, backgroundColor: C.ok }, ref(fmt(F.panier_moyen), F.panier_moyen, F.semaines.length)], { values: true, suffix: " F", legend: true });
+  bar("cFrais", F.periodes, [{ label: "Frais payés par le client", data: F.frais, backgroundColor: C.ok }, { label: "Dépenses de livraison", data: F.depenses, backgroundColor: C.warn }], { values: true, legend: true });
+
+  bar("cSemCmd", S.labels, [{ label: "Commandes livrées", data: S.livrees, backgroundColor: C.info }, ref(dec(S.moyenne_cmd), S.moyenne_cmd, S.labels.length)], { values: true, legend: true });
+  bar("cSemArt", S.labels_appli, [{ label: "Articles / commande", data: S.articles_appli.map((x) => x || 0), backgroundColor: C.ok }, ref(dec(S.moyenne_articles, 1), S.moyenne_articles, S.labels_appli.length)], { legend: true });
+
+  bar("cTopCmd", A.clients.top_app.labels, [{ label: "Commandes", data: A.clients.top_app.data, backgroundColor: C.info }], { horizontal: true, values: true });
+  bar("cTopRec", A.clients.top_recettes.labels, [{ label: "Recettes (FCFA)", data: A.clients.top_recettes.data, backgroundColor: C.ok }], { horizontal: true, values: true, suffix: " F" });
+  bar("cClients", M.labels, [{ label: "Clients actifs", data: M.clients_actifs, backgroundColor: C.info }], { values: true });
+  donut("cFidelite", ["Récurrents (2 cmd ou +)", "Une seule commande"], [A.clients.fidelite.recurrents, A.clients.fidelite.uniques], [C.ok, C.neutral], "right");
+
+  bar("cMoment", ["Début (1–10)", "Milieu (11–20)", "Fin (21–31)"], [{ label: "Commandes", data: A.habitudes.moment, backgroundColor: C.info }], { values: true });
+  donut("cPaiement", A.habitudes.paiement.labels, pay, [C.info, C.ok, C.warn], "bottom");
+
+  // ---- onglets / menu ----
+  function showTab(id) {
+    document.querySelectorAll(".panel").forEach((p) => {
+      const on = p.id === "tab-" + id;
+      p.classList.toggle("active", on);
+      p.hidden = !on;
+    });
+    document.querySelectorAll("#menu button").forEach((b) => {
+      const on = b.dataset.tab === id;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    requestAnimationFrame(() => {
+      document.querySelectorAll("#tab-" + id + " canvas").forEach((c) => {
+        const ch = Chart.getChart(c);
+        if (ch) ch.resize();
+      });
+    });
+  }
+  document.getElementById("menu").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-tab]");
+    if (b) showTab(b.dataset.tab);
+  });
+  const fromHash = (location.hash || "").replace(/^#/, "");
+  if (fromHash && document.getElementById("tab-" + fromHash)) showTab(fromHash);
+})();
+</script>
+</body>
+</html>
