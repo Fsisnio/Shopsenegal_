@@ -191,8 +191,13 @@
         <div data-table="top_form"></div>
         <p class="muted" data-tpl>{{payeurs}} clients ont payé, dont {{recurrents_form}} ont commandé plus d'une fois</p>
       </div>
-      <div class="card"><div class="cap">Clients actifs par mois</div><div class="chart"><canvas id="cClients"></canvas></div><p class="muted">Clients avec au moins une commande reçue dans le mois · Octobre : 8 nouveaux clients (appli)</p></div>
+      <div class="card"><div class="cap">Clients actifs par mois</div><div class="chart"><canvas id="cClients"></canvas></div><p class="muted">Clients avec au moins une commande reçue dans le mois</p></div>
     </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><div class="cap">Acquisition par numéro de téléphone</div><div class="chart"><canvas id="cAcq"></canvas></div><p class="muted">Nouveaux = première apparition du numéro (Excel, flash, formulaire) · L'appli n'a pas de téléphones · Octobre : 0 (pas de détail Excel par client)</p></div>
+      <div class="card"><div class="cap">Rétention MoM par numéro de téléphone (%)</div><div class="chart"><canvas id="cRet"></canvas></div><p class="muted">Part des numéros actifs le mois précédent encore actifs · Octobre et oct.→nov. : non calculables (pas de détail téléphone en octobre)</p></div>
+    </div>
+    <div data-table="clients_mois"></div>
     <div class="card" style="margin-top:16px; max-width: 520px">
       <div class="cap">Fidélité (appli, 28 clients)</div>
       <div class="chart" style="height:220px"><canvas id="cFidelite"></canvas></div>
@@ -316,7 +321,7 @@
     tones: MASTER.controles.map((c) => (c.statut === "OK" ? "" : "warn")),
   };
   const qual = { headers: ["Sujet", "Détail"], rows: MASTER.qualite.map((q) => [q.sujet, q.detail]) };
-  const specs = { mensuel: [T.mensuel], recettes: [T.recettes, [4]], periode_form: [T.periode_form], agents: [T.agents], top_form: [T.top_form], flash: [T.flash, [6]], controles: [ctl, [0, 4]], qualite: [qual, [0, 1]] };
+  const specs = { mensuel: [T.mensuel], recettes: [T.recettes, [4]], periode_form: [T.periode_form], agents: [T.agents], top_form: [T.top_form], clients_mois: [T.clients_mois], flash: [T.flash, [6]], controles: [ctl, [0, 4]], qualite: [qual, [0, 1]] };
   document.querySelectorAll("[data-table]").forEach((n) => { const [s, l] = specs[n.dataset.table]; n.innerHTML = table(s, l); });
 
   // ---- graphiques ----
@@ -333,7 +338,7 @@
         legend: { display: legend, labels: { filter: (it) => !it.text.startsWith("moyenne") } },
         datalabels: { display: values, anchor: "end", align: horizontal ? "end" : "top", color: "#111827", font: { size: 11, weight: "600" },
           formatter: (x) => (typeof x === "number" ? (Number.isInteger(x) ? fmt(x) : String(x).replace(".", ",")) : x) + suffix },
-        tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y ?? c.parsed.x)}${suffix}` } },
+        tooltip: { callbacks: { label: (c) => { const v = c.parsed.y ?? c.parsed.x; return v == null ? ` ${c.dataset.label}: —` : ` ${c.dataset.label}: ${fmt(v)}${suffix}`; } } },
       },
       scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: "#f1f5f9" } } },
     };
@@ -357,6 +362,8 @@
   bar("cTopCmd", A.clients.top_app.labels, [{ label: "Commandes", data: A.clients.top_app.data, backgroundColor: C.info }], { horizontal: true, values: true });
   bar("cTopRec", A.clients.top_recettes.labels, [{ label: "Recettes (FCFA)", data: A.clients.top_recettes.data, backgroundColor: C.ok }], { horizontal: true, values: true, suffix: " F" });
   bar("cClients", M.labels, [{ label: "Clients actifs", data: M.clients_actifs, backgroundColor: C.info }], { values: true });
+  bar("cAcq", M.labels, [{ label: "Nouveaux clients", data: M.acquisition, backgroundColor: C.ok }], { values: true });
+  line("cRet", M.labels, [{ label: "Rétention MoM (%)", data: M.retention_pct.map((x) => x == null ? null : x), borderColor: C.warn, backgroundColor: "rgba(180,83,9,0.12)", fill: true, spanGaps: true }], { values: true, suffix: " %", legend: true });
   donut("cFidelite", ["Récurrents (2 cmd ou +)", "Une seule commande"], [A.clients.fidelite.recurrents, A.clients.fidelite.uniques], [C.ok, C.neutral], "right");
 
   bar("cMoment", ["Début (1–10)", "Milieu (11–20)", "Fin (21–31)"], [{ label: "Commandes", data: A.habitudes.moment, backgroundColor: C.info }], { values: true });

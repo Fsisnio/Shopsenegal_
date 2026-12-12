@@ -386,6 +386,45 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
     recues_mois = [sum(1 for o in orders if o["mois"] == k) for k in mois_keys]
     cmd_jour_mois = [round(n / jours_mois[k], 2) for n, k in zip(livrees_mois, mois_keys)]
     clients_actifs = [len({o["client_id"] for o in orders if o["mois"] == k}) for k in mois_keys]
+    # Acquisition / rétention sur identité téléphone (Excel + flash + formulaire).
+    # L'appli n'a pas de numéros : ses codes C01–C28 sont exclus de ces deux indicateurs.
+    actifs_tel: dict[str, set[str]] = {k: set() for k in mois_keys}
+    premiere_tel: dict[str, str] = {}
+
+    def mark_tel(cid: str, mois: str) -> None:
+        if not cid or not cid.startswith("K"):
+            return
+        if mois == "2026-06/07":
+            mois_list = ["2026-06", "2026-07"]
+        else:
+            mois_list = [mois]
+        for mk in mois_list:
+            if mk not in actifs_tel:
+                continue
+            actifs_tel[mk].add(cid)
+            if cid not in premiere_tel or mk < premiere_tel[cid]:
+                premiere_tel[cid] = mk
+
+    for o in orders:
+        mark_tel(o["client_id"], o["mois"])
+    for l in lines:
+        if l["statut"] in ("compte", "doublon_flash"):
+            mark_tel(l["client_id"], l["mois"])
+
+    actifs_tel_list = [actifs_tel[k] for k in mois_keys]
+    acquisition_mois = [sum(1 for cid, m in premiere_tel.items() if m == k) for k in mois_keys]
+    clients_actifs_tel = [len(s) for s in actifs_tel_list]
+    retention_mois: list[float | None] = []
+    for i, actifs in enumerate(actifs_tel_list):
+        if i == 0:
+            retention_mois.append(None)
+            continue
+        prev = actifs_tel_list[i - 1]
+        if not prev or not actifs:
+            # pas assez de clients téléphone identifiés (ex. octobre sans détail Excel)
+            retention_mois.append(None)
+        else:
+            retention_mois.append(round(100 * len(prev & actifs) / len(prev), 1))
     articles_mois = []
     for k in mois_keys:
         a = [o["articles"] for o in livrees if o["mois"] == k and o["articles"] is not None]
@@ -561,6 +600,12 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
             "rows": [[label_client(cid), str(v[0]), fr_int(v[1])] for cid, v in top_form],
             "tones": [],
         },
+        "clients_mois": {
+            "headers": ["Mois", "Actifs (tous)", "Actifs (n° tél.)", "Nouveaux (tél.)", "Rétention MoM (tél.)"],
+            "rows": [[lab, str(a), str(at), str(n), ("—" if r is None else fr_dec(r, 1) + " %")]
+                     for lab, a, at, n, r in zip(mois_labels, clients_actifs, clients_actifs_tel, acquisition_mois, retention_mois)],
+            "tones": [""] * (len(mois_keys) - 2) + ["warn", "warn"],
+        },
         "flash": {
             "headers": ["N°", "Courses", "Transport", "Livreur", "Reçu", "Marge", "Client"],
             "rows": [[str(n), fr_int(c), fr_int(t) if t else "—", fr_int(lv) if lv else "—", fr_int(r), fr_int(m), cl or "—"] for n, c, t, lv, r, m, cl in FLASH]
@@ -580,7 +625,8 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
         "stats": stats,
         "tables": tables,
         "mois": {"labels": mois_labels, "livrees": livrees_mois, "recues": recues_mois, "cmd_jour": cmd_jour_mois,
-                 "clients_actifs": clients_actifs, "articles": articles_mois},
+                 "clients_actifs": clients_actifs, "clients_actifs_tel": clients_actifs_tel,
+                 "acquisition": acquisition_mois, "retention_pct": retention_mois, "articles": articles_mois},
         "periodes": {"labels": [p[0] for p in periodes], "recettes": rec_p, "panier": panier_p, "livrees": liv_p},
         "semaines": {"labels": sem_labels, "livrees": sem_livrees, "articles_appli": sem_articles[:n_app_weeks],
                      "labels_appli": sem_labels[:n_app_weeks], "moyenne_cmd": round(n_liv / len(semaines), 2),
@@ -597,6 +643,7 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
             "top_recettes": {"labels": [label_client(c) for c, _ in top_rec], "data": [m for _, m in top_rec]},
             "fidelite": {"recurrents": recurrents, "uniques": len(app_codes) - recurrents, "cmd_recurrents": orders_recurrents},
             "appli": len(app_codes), "nouveaux_formulaire": len(nouveaux_form),
+            "acquisition_mois": acquisition_mois, "retention_pct": retention_mois,
         },
         "habitudes": {"moment": moment, "paiement": {"labels": ["À la livraison", "Wave", "Orange Money"],
                       "data": [paiements["a_la_livraison"], paiements["wave"], paiements["orange_money"]]}},
@@ -678,6 +725,8 @@ QUALITE = [
     ("Frais de livraison", "Les recettes sont les montants des commandes, hors frais de livraison. Les frais (1 000 F par commande) et les dépenses de livraison sont suivis à part."),
     ("Saisie du 06/12", "Commande de 9 450 F ajoutée à la main (Betty) : heure de saisie et numéro du client non fournis, client compté comme nouveau. Transport de 2 000 F en taxi pour 10 bidons d'eau de 10 L livrés à un domicile éloigné."),
     ("Saisie du 08/12", "Deux commandes Jeff à Thiès Azur (hors centre-ville) : 35 700 F (frais 2 142 F, dépense 2 500 F) pour Abé Eliel, et 9 900 F (frais 1 000 F, dépense 1 800 F) pour un client au +225. Caisse insuffisante sur la 1re : M. Zeus a déposé 15 000 F en OM (renfort de caisse, hors recettes)."),
+    ("Saisie du 11/12", "Ligne « 12/11/2026 20:31 » (Betty, 10 990 F) lue comme le 11 décembre, comme toutes les dates du formulaire (mois/jour/année). Cliente très satisfaite ; nouveau numéro."),
+    ("Acquisition / rétention", "Calculés sur numéro de téléphone (Excel, relevé flash, formulaire). Nouveau = première apparition de ce numéro. Rétention MoM = part des numéros actifs le mois précédent encore actifs. L'appli n'expose pas les téléphones : ses clients C01–C28 sont exclus. Octobre n'a pas de détail par client dans l'Excel : actifs téléphone = 0, rétention sep.→oct. et oct.→nov. non calculables (—)."),
     ("Heure de saisie", "Les dates du formulaire sont celles de la saisie par l'agent, pas forcément celles de la livraison."),
 ]
 
