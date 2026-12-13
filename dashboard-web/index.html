@@ -116,6 +116,12 @@
     <div class="stat warning"><div class="v" data-s="marge_livraison"></div><div class="l">Marge de livraison nov.–déc. (FCFA)</div></div>
     <div class="stat warning"><div class="v" data-s="fin_de_mois"></div><div class="l">Commandes passées en fin de mois (appli)</div></div>
   </div>
+  <div class="grid4" style="margin-top:12px">
+    <div class="stat info"><div class="v" data-s="cmd_semaine"></div><div class="l">Commandes livrées / semaine (moyenne depuis juin)</div></div>
+    <div class="stat success"><div class="v" data-s="cmd_semaine_4"></div><div class="l">Moyenne des 4 dernières semaines complètes</div></div>
+    <div class="stat"><div class="v" data-s="cmd_semaine_courante"></div><div class="l" data-s="cmd_semaine_courante_label"></div></div>
+    <div class="stat warning"><div class="v" data-s="cmd_semaine_best"></div><div class="l" data-s="cmd_semaine_best_label"></div></div>
+  </div>
   <section style="margin-top:28px">
     <h2>Synthèse</h2>
     <div class="grid3" data-tpl>
@@ -169,11 +175,20 @@
 <div class="panel" id="tab-semaines" role="tabpanel" hidden>
   <section>
     <h2>Évolution par semaine</h2>
+    <div class="grid4" style="margin:12px 0 16px">
+      <div class="stat info"><div class="v" data-s="cmd_semaine"></div><div class="l">Commandes livrées / semaine (moyenne depuis juin)</div></div>
+      <div class="stat success"><div class="v" data-s="cmd_semaine_4"></div><div class="l">Moyenne des 4 dernières semaines complètes</div></div>
+      <div class="stat"><div class="v" data-s="cmd_semaine_courante"></div><div class="l" data-s="cmd_semaine_courante_label"></div></div>
+      <div class="stat warning"><div class="v" data-s="cmd_semaine_best"></div><div class="l" data-s="cmd_semaine_best_label"></div></div>
+    </div>
     <p class="muted">Commandes livrées par semaine, du lundi au dimanche · Appli jusqu'à la semaine du 26/10, formulaire ensuite · L'appli n'enregistre pas le montant de chaque commande : son panier est mesuré en articles</p>
     <div class="grid2">
       <div class="card"><div class="cap">Commandes livrées par semaine</div><div class="chart tall"><canvas id="cSemCmd"></canvas></div><p class="muted" data-tpl>Pic de {{pic_cmd}} commandes la semaine du {{pic_sem}} · {{sem_vides}} semaines sans commande dans l'appli</p></div>
       <div class="card"><div class="cap">Articles par commande, par semaine (appli)</div><div class="chart tall"><canvas id="cSemArt"></canvas></div><p class="muted">Produits différents par panier · 0 = semaine sans commande · Non disponible pour le formulaire</p></div>
     </div>
+    <h3 style="margin-top:20px">Commandes par semaine depuis le formulaire (nov.–déc.)</h3>
+    <div data-table="semaines_form"></div>
+    <p class="muted">La semaine en cours est partielle : ne pas la comparer à une semaine complète. Moyenne depuis juin = commandes livrées ÷ nombre de semaines civiles (la 1re, du 15/06, ne compte que depuis le 21/06).</p>
   </section>
 </div>
 
@@ -321,7 +336,7 @@
     tones: MASTER.controles.map((c) => (c.statut === "OK" ? "" : "warn")),
   };
   const qual = { headers: ["Sujet", "Détail"], rows: MASTER.qualite.map((q) => [q.sujet, q.detail]) };
-  const specs = { mensuel: [T.mensuel], recettes: [T.recettes, [4]], periode_form: [T.periode_form], agents: [T.agents], top_form: [T.top_form], clients_mois: [T.clients_mois], flash: [T.flash, [6]], controles: [ctl, [0, 4]], qualite: [qual, [0, 1]] };
+  const specs = { mensuel: [T.mensuel], recettes: [T.recettes, [4]], periode_form: [T.periode_form], agents: [T.agents], top_form: [T.top_form], clients_mois: [T.clients_mois], semaines_form: [T.semaines_form], flash: [T.flash, [6]], controles: [ctl, [0, 4]], qualite: [qual, [0, 1]] };
   document.querySelectorAll("[data-table]").forEach((n) => { const [s, l] = specs[n.dataset.table]; n.innerHTML = table(s, l); });
 
   // ---- graphiques ----

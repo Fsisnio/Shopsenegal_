@@ -463,6 +463,14 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
         w += dt.timedelta(days=7)
     sem_labels = [s.strftime("%d/%m") for s in semaines]
     sem_livrees = [sum(1 for o in livrees if o["semaine_lundi"] == s.isoformat()) for s in semaines]
+    # semaines complètes = lundi → dimanche entièrement écoulés ; la dernière peut être en cours
+    sem_completes = [i for i, s in enumerate(semaines) if s + dt.timedelta(days=6) <= d1]
+    sem_4 = [sem_livrees[i] for i in sem_completes[-4:]]
+    moy_4_sem = sum(sem_4) / len(sem_4) if sem_4 else 0
+    i_cour = len(semaines) - 1
+    sem_cour_en_cours = i_cour not in sem_completes
+    jours_cour = (d1 - semaines[i_cour]).days + 1
+    i_best = max(range(len(semaines)), key=lambda i: (sem_livrees[i], -i))
     sem_articles = []
     for s in semaines:
         a = [o["articles"] for o in livrees if o["semaine_lundi"] == s.isoformat() and o["articles"] is not None]
@@ -559,6 +567,11 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
 
     stats = {
         "recettes": fr_int(recettes), "panier": fr_int(panier), "cmd_jour": fr_dec(n_liv / jours),
+        "cmd_semaine": fr_dec(n_liv / len(semaines)), "cmd_semaine_4": fr_dec(moy_4_sem, 1),
+        "cmd_semaine_courante": str(sem_livrees[i_cour]),
+        "cmd_semaine_courante_label": (f"Semaine du {sem_labels[i_cour]} (en cours, {jours_cour} j)" if sem_cour_en_cours
+                                       else f"Semaine du {sem_labels[i_cour]}"),
+        "cmd_semaine_best": str(sem_livrees[i_best]), "cmd_semaine_best_label": f"Meilleure semaine : du {sem_labels[i_best]}",
         "clients": str(clients_distincts), "recues": str(len(orders)),
         "livrees": f"{n_liv} ({round(100 * n_liv / len(orders))} %)",
         "marge_livraison": fr_int(f_frais - f_dep), "fin_de_mois": f"{round(100 * moment[2] / len(app))} %",
@@ -600,6 +613,11 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
             "rows": [[label_client(cid), str(v[0]), fr_int(v[1])] for cid, v in top_form],
             "tones": [],
         },
+        "semaines_form": {
+            "headers": ["Semaine du", "Commandes livrées", "Montant (FCFA)", "Panier moyen", "vs semaine précédente"],
+            "rows": [],
+            "tones": [],
+        },
         "clients_mois": {
             "headers": ["Mois", "Actifs (tous)", "Actifs (n° tél.)", "Nouveaux (tél.)", "Rétention MoM (tél.)"],
             "rows": [[lab, str(a), str(at), str(n), ("—" if r is None else fr_dec(r, 1) + " %")]
@@ -613,6 +631,20 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
             "tones": [""] * 9 + ["ok"],
         },
     }
+
+    sem_rows, sem_tones = [], []
+    prev_n = None
+    for s_ in f_sem:
+        sl = [o for o in f_paid if o["semaine_lundi"] == s_.isoformat()]
+        n_ = len(sl)
+        m_ = sum(o["montant_fcfa"] for o in sl)
+        partiel = s_ == semaines[-1] and sem_cour_en_cours
+        delta = "—" if prev_n is None else ("semaine en cours" if partiel else ("=" if n_ == prev_n else (f"+{n_ - prev_n}" if n_ > prev_n else f"−{prev_n - n_}")))
+        sem_rows.append([s_.strftime("%d/%m") + (" (en cours)" if partiel else ""), str(n_), fr_int(m_), fr_int(m_ / n_) if n_ else "—", delta])
+        sem_tones.append("warn" if partiel else "")
+        prev_n = n_
+    tables["semaines_form"]["rows"] = sem_rows
+    tables["semaines_form"]["tones"] = sem_tones
 
     f_labels = list(f_by_month.values())
     agg = {
@@ -630,6 +662,8 @@ def build(orders: list[dict], lines: list[dict], tel_clients: dict[str, dict], m
         "periodes": {"labels": [p[0] for p in periodes], "recettes": rec_p, "panier": panier_p, "livrees": liv_p},
         "semaines": {"labels": sem_labels, "livrees": sem_livrees, "articles_appli": sem_articles[:n_app_weeks],
                      "labels_appli": sem_labels[:n_app_weeks], "moyenne_cmd": round(n_liv / len(semaines), 2),
+                     "moyenne_4_dernieres": round(moy_4_sem, 2), "semaine_en_cours": sem_cour_en_cours,
+                     "meilleure": {"label": sem_labels[i_best], "cmd": sem_livrees[i_best]},
                      "moyenne_articles": round(sum(app_articles) / len(app_articles), 1)},
         "formulaire": {
             "semaines": [s.strftime("%d/%m") for s in f_sem], "panier_semaine": f_sem_panier,

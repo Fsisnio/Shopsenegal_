@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-13 01:21",
+ "genere_le": "2026-12-13 14:44",
  "agg": {
   "periode": {
    "debut": "2026-06-21",
@@ -21,6 +21,12 @@
    "recettes": "813 312",
    "panier": "10 562",
    "cmd_jour": "0,44",
+   "cmd_semaine": "2,96",
+   "cmd_semaine_4": "4,0",
+   "cmd_semaine_courante": "4",
+   "cmd_semaine_courante_label": "Semaine du 07/12 (en cours, 6 j)",
+   "cmd_semaine_best": "13",
+   "cmd_semaine_best_label": "Meilleure semaine : du 21/09",
    "clients": "38",
    "recues": "79",
    "livrees": "77 (97 %)",
@@ -283,6 +289,67 @@
      ]
     ],
     "tones": []
+   },
+   "semaines_form": {
+    "headers": [
+     "Semaine du",
+     "Commandes livrées",
+     "Montant (FCFA)",
+     "Panier moyen",
+     "vs semaine précédente"
+    ],
+    "rows": [
+     [
+      "02/11",
+      "2",
+      "21 245",
+      "10 622",
+      "—"
+     ],
+     [
+      "09/11",
+      "4",
+      "23 352",
+      "5 838",
+      "+2"
+     ],
+     [
+      "16/11",
+      "2",
+      "15 750",
+      "7 875",
+      "−2"
+     ],
+     [
+      "23/11",
+      "4",
+      "30 757",
+      "7 689",
+      "+2"
+     ],
+     [
+      "30/11",
+      "6",
+      "99 677",
+      "16 613",
+      "+2"
+     ],
+     [
+      "07/12 (en cours)",
+      "4",
+      "77 608",
+      "19 402",
+      "semaine en cours"
+     ]
+    ],
+    "tones": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "warn"
+    ]
    },
    "clients_mois": {
     "headers": [
@@ -688,6 +755,12 @@
     "26/10"
    ],
    "moyenne_cmd": 2.96,
+   "moyenne_4_dernieres": 4.0,
+   "semaine_en_cours": true,
+   "meilleure": {
+    "label": "21/09",
+    "cmd": 13
+   },
    "moyenne_articles": 4.7
   },
   "formulaire": {
