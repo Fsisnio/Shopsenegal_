@@ -1,34 +1,34 @@
 {
- "genere_le": "2026-12-12 15:50",
+ "genere_le": "2026-12-13 01:21",
  "agg": {
   "periode": {
    "debut": "2026-06-21",
-   "fin": "2026-12-11",
-   "jours": 174
+   "fin": "2026-12-12",
+   "jours": 175
   },
   "kpi": {
-   "recettes": 792294,
+   "recettes": 813312,
    "recettes_juin_oct": 544923,
-   "panier": 10425,
-   "cmd_jour": 0.4368,
+   "panier": 10562,
+   "cmd_jour": 0.44,
    "clients": 38,
-   "recues": 78,
-   "livrees": 76,
-   "marge_livraison": -1713,
+   "recues": 79,
+   "livrees": 77,
+   "marge_livraison": -1113,
    "fin_de_mois_pct": 68
   },
   "stats": {
-   "recettes": "792 294",
-   "panier": "10 425",
+   "recettes": "813 312",
+   "panier": "10 562",
    "cmd_jour": "0,44",
    "clients": "38",
-   "recues": "78",
-   "livrees": "76 (97 %)",
-   "marge_livraison": "−1 713",
+   "recues": "79",
+   "livrees": "77 (97 %)",
+   "marge_livraison": "−1 113",
    "fin_de_mois": "68 %",
-   "form_cmd": "21",
-   "form_montant": "247 371",
-   "form_panier": "11 780",
+   "form_cmd": "22",
+   "form_montant": "268 389",
+   "form_panier": "12 200",
    "parrainage": "7",
    "parrainage_pct": "12,5 %",
    "articles": "4,7",
@@ -87,15 +87,15 @@
       "—"
      ],
      [
-      "Décembre (1–11)",
-      "9",
-      "0,82",
+      "Décembre (1–12)",
+      "10",
+      "0,83",
       "9",
       "—"
      ],
      [
       "Total",
-      "76",
+      "77",
       "0,44",
       "38 (estim.)",
       "4,7"
@@ -157,17 +157,17 @@
       "Formulaire (montant des commandes)"
      ],
      [
-      "1–11 déc.",
-      "156 267",
-      "9",
-      "17 363",
+      "1–12 déc.",
+      "177 285",
+      "10",
+      "17 728",
       "Formulaire (montant des commandes)"
      ],
      [
       "Total",
-      "792 294",
-      "76",
-      "10 425",
+      "813 312",
+      "77",
+      "10 562",
       "Recettes encaissées, hors frais de livraison"
      ]
     ],
@@ -202,22 +202,22 @@
       "−1 155"
      ],
      [
-      "1–11 déc.",
-      "9",
-      "156 267",
-      "17 363",
-      "10 142",
-      "10 700",
-      "−558"
+      "1–12 déc.",
+      "10",
+      "177 285",
+      "17 728",
+      "11 342",
+      "11 300",
+      "+42"
      ],
      [
       "Total",
-      "21",
-      "247 371",
-      "11 780",
-      "22 142",
-      "23 855",
-      "−1 713"
+      "22",
+      "268 389",
+      "12 200",
+      "23 342",
+      "24 455",
+      "−1 113"
      ]
     ],
     "tones": [
@@ -236,9 +236,9 @@
     "rows": [
      [
       "Betty",
-      "9",
-      "101 749",
-      "8 400"
+      "10",
+      "122 767",
+      "9 000"
      ],
      [
       "Jeff",
@@ -258,8 +258,8 @@
     "rows": [
      [
       "78 146 64 10 · Fifa Ganlaky",
-      "4",
-      "53 516"
+      "5",
+      "74 534"
      ],
      [
       "77 597 23 15",
@@ -336,7 +336,7 @@
       "—"
      ],
      [
-      "Décembre (1–11)",
+      "Décembre (1–12)",
       "9",
       "8",
       "4",
@@ -477,7 +477,7 @@
     "Septembre",
     "Octobre",
     "Novembre",
-    "Décembre (1–11)"
+    "Décembre (1–12)"
    ],
    "livrees": [
     6,
@@ -486,7 +486,7 @@
     18,
     18,
     12,
-    9
+    10
    ],
    "recues": [
     7,
@@ -495,7 +495,7 @@
     18,
     18,
     13,
-    9
+    10
    ],
    "cmd_jour": [
     0.6,
@@ -504,7 +504,7 @@
     0.6,
     0.58,
     0.4,
-    0.82
+    0.83
    ],
    "clients_actifs": [
     7,
@@ -559,7 +559,7 @@
     "Sept.",
     "Oct.",
     "Nov.",
-    "1–11 déc."
+    "1–12 déc."
    ],
    "recettes": [
     91068,
@@ -567,7 +567,7 @@
     131016,
     288503,
     91104,
-    156267
+    177285
    ],
    "panier": [
     7005,
@@ -575,7 +575,7 @@
     7279,
     16028,
     7592,
-    17363
+    17728
    ],
    "livrees": [
     13,
@@ -583,7 +583,7 @@
     18,
     18,
     12,
-    9
+    10
    ]
   },
   "semaines": {
@@ -641,7 +641,7 @@
     2,
     4,
     6,
-    3
+    4
    ],
    "articles_appli": [
     null,
@@ -687,7 +687,7 @@
     "19/10",
     "26/10"
    ],
-   "moyenne_cmd": 2.92,
+   "moyenne_cmd": 2.96,
    "moyenne_articles": 4.7
   },
   "formulaire": {
@@ -705,20 +705,20 @@
     7875,
     7689,
     16613,
-    18863
+    19402
    ],
-   "panier_moyen": 11780,
+   "panier_moyen": 12200,
    "periodes": [
     "Novembre (6–28)",
-    "1–11 déc."
+    "1–12 déc."
    ],
    "frais": [
     12000,
-    10142
+    11342
    ],
    "depenses": [
     13155,
-    10700
+    11300
    ],
    "payeurs": 16,
    "recurrents": 3
@@ -764,7 +764,7 @@
      "77 605 62 78 · Mr Aly"
     ],
     "data": [
-     72726,
+     93744,
      56011,
      42725,
      38138,
@@ -2966,6 +2966,27 @@
    "marge_livraison_fcfa": 500,
    "incident": "",
    "commentaire": "Cliente très satisfaite."
+  },
+  {
+   "commande_id": "f-20261212195346",
+   "source": "formulaire",
+   "date": "2026-12-12",
+   "heure": "19:53",
+   "semaine_lundi": "2026-12-07",
+   "mois": "2026-12",
+   "client_id": "K320615",
+   "statut": "livree",
+   "paiement": "paye",
+   "mode_paiement": "",
+   "articles": null,
+   "parrainage": "",
+   "agent": "Betty",
+   "montant_fcfa": 21018,
+   "frais_livraison_fcfa": 1200,
+   "depense_livraison_fcfa": 600,
+   "marge_livraison_fcfa": 600,
+   "incident": "",
+   "commentaire": ""
   }
  ],
  "recettes_lignes": [
@@ -3955,11 +3976,11 @@
    "nom": "Fifa Ganlaky",
    "alias": "",
    "sources": "excel+flash+formulaire",
-   "commandes": 4,
-   "achats_payes": 5,
-   "recettes_connues_fcfa": 72726,
+   "commandes": 5,
+   "achats_payes": 6,
+   "recettes_connues_fcfa": 93744,
    "premiere_commande": "2026-11-12",
-   "derniere_commande": "2026-12-01",
+   "derniere_commande": "2026-12-12",
    "recurrent": "oui"
   },
   {
