@@ -1,40 +1,40 @@
 {
- "genere_le": "2026-12-13 14:44",
+ "genere_le": "2026-12-15 11:15",
  "agg": {
   "periode": {
    "debut": "2026-06-21",
-   "fin": "2026-12-12",
-   "jours": 175
+   "fin": "2026-12-14",
+   "jours": 177
   },
   "kpi": {
-   "recettes": 813312,
+   "recettes": 815962,
    "recettes_juin_oct": 544923,
-   "panier": 10562,
-   "cmd_jour": 0.44,
-   "clients": 38,
-   "recues": 79,
-   "livrees": 77,
-   "marge_livraison": -1113,
+   "panier": 10461,
+   "cmd_jour": 0.4407,
+   "clients": 39,
+   "recues": 80,
+   "livrees": 78,
+   "marge_livraison": -1313,
    "fin_de_mois_pct": 68
   },
   "stats": {
-   "recettes": "813 312",
-   "panier": "10 562",
+   "recettes": "815 962",
+   "panier": "10 461",
    "cmd_jour": "0,44",
-   "cmd_semaine": "2,96",
+   "cmd_semaine": "2,89",
    "cmd_semaine_4": "4,0",
-   "cmd_semaine_courante": "4",
-   "cmd_semaine_courante_label": "Semaine du 07/12 (en cours, 6 j)",
+   "cmd_semaine_courante": "1",
+   "cmd_semaine_courante_label": "Semaine du 14/12 (en cours, 1 j)",
    "cmd_semaine_best": "13",
    "cmd_semaine_best_label": "Meilleure semaine : du 21/09",
-   "clients": "38",
-   "recues": "79",
-   "livrees": "77 (97 %)",
-   "marge_livraison": "−1 113",
+   "clients": "39",
+   "recues": "80",
+   "livrees": "78 (98 %)",
+   "marge_livraison": "−1 313",
    "fin_de_mois": "68 %",
-   "form_cmd": "22",
-   "form_montant": "268 389",
-   "form_panier": "12 200",
+   "form_cmd": "23",
+   "form_montant": "271 039",
+   "form_panier": "11 784",
    "parrainage": "7",
    "parrainage_pct": "12,5 %",
    "articles": "4,7",
@@ -93,17 +93,17 @@
       "—"
      ],
      [
-      "Décembre (1–12)",
+      "Décembre (1–14)",
+      "11",
+      "0,79",
       "10",
-      "0,83",
-      "9",
       "—"
      ],
      [
       "Total",
-      "77",
+      "78",
       "0,44",
-      "38 (estim.)",
+      "39 (estim.)",
       "4,7"
      ]
     ],
@@ -163,17 +163,17 @@
       "Formulaire (montant des commandes)"
      ],
      [
-      "1–12 déc.",
-      "177 285",
-      "10",
-      "17 728",
+      "1–14 déc.",
+      "179 935",
+      "11",
+      "16 358",
       "Formulaire (montant des commandes)"
      ],
      [
       "Total",
-      "813 312",
-      "77",
-      "10 562",
+      "815 962",
+      "78",
+      "10 461",
       "Recettes encaissées, hors frais de livraison"
      ]
     ],
@@ -208,22 +208,22 @@
       "−1 155"
      ],
      [
-      "1–12 déc.",
-      "10",
-      "177 285",
-      "17 728",
-      "11 342",
-      "11 300",
-      "+42"
+      "1–14 déc.",
+      "11",
+      "179 935",
+      "16 358",
+      "12 342",
+      "12 500",
+      "−158"
      ],
      [
       "Total",
-      "22",
-      "268 389",
-      "12 200",
-      "23 342",
-      "24 455",
-      "−1 113"
+      "23",
+      "271 039",
+      "11 784",
+      "24 342",
+      "25 655",
+      "−1 313"
      ]
     ],
     "tones": [
@@ -248,9 +248,9 @@
      ],
      [
       "Jeff",
-      "12",
-      "145 622",
-      "15 455"
+      "13",
+      "148 272",
+      "16 655"
      ]
     ],
     "tones": []
@@ -335,14 +335,22 @@
       "+2"
      ],
      [
-      "07/12 (en cours)",
+      "07/12",
       "4",
       "77 608",
       "19 402",
+      "−2"
+     ],
+     [
+      "14/12 (en cours)",
+      "1",
+      "2 650",
+      "2 650",
       "semaine en cours"
      ]
     ],
     "tones": [
+     "",
      "",
      "",
      "",
@@ -403,10 +411,10 @@
       "—"
      ],
      [
-      "Décembre (1–12)",
+      "Décembre (1–14)",
+      "10",
       "9",
-      "8",
-      "4",
+      "5",
       "20,0 %"
      ]
     ],
@@ -544,7 +552,7 @@
     "Septembre",
     "Octobre",
     "Novembre",
-    "Décembre (1–12)"
+    "Décembre (1–14)"
    ],
    "livrees": [
     6,
@@ -553,7 +561,7 @@
     18,
     18,
     12,
-    10
+    11
    ],
    "recues": [
     7,
@@ -562,7 +570,7 @@
     18,
     18,
     13,
-    10
+    11
    ],
    "cmd_jour": [
     0.6,
@@ -571,7 +579,7 @@
     0.6,
     0.58,
     0.4,
-    0.83
+    0.79
    ],
    "clients_actifs": [
     7,
@@ -580,7 +588,7 @@
     11,
     11,
     10,
-    9
+    10
    ],
    "clients_actifs_tel": [
     5,
@@ -589,7 +597,7 @@
     12,
     0,
     10,
-    8
+    9
    ],
    "acquisition": [
     5,
@@ -598,7 +606,7 @@
     7,
     0,
     5,
-    4
+    5
    ],
    "retention_pct": [
     null,
@@ -626,7 +634,7 @@
     "Sept.",
     "Oct.",
     "Nov.",
-    "1–12 déc."
+    "1–14 déc."
    ],
    "recettes": [
     91068,
@@ -634,7 +642,7 @@
     131016,
     288503,
     91104,
-    177285
+    179935
    ],
    "panier": [
     7005,
@@ -642,7 +650,7 @@
     7279,
     16028,
     7592,
-    17728
+    16358
    ],
    "livrees": [
     13,
@@ -650,7 +658,7 @@
     18,
     18,
     12,
-    10
+    11
    ]
   },
   "semaines": {
@@ -680,7 +688,8 @@
     "16/11",
     "23/11",
     "30/11",
-    "07/12"
+    "07/12",
+    "14/12"
    ],
    "livrees": [
     0,
@@ -708,7 +717,8 @@
     2,
     4,
     6,
-    4
+    4,
+    1
    ],
    "articles_appli": [
     null,
@@ -754,7 +764,7 @@
     "19/10",
     "26/10"
    ],
-   "moyenne_cmd": 2.96,
+   "moyenne_cmd": 2.89,
    "moyenne_4_dernieres": 4.0,
    "semaine_en_cours": true,
    "meilleure": {
@@ -770,7 +780,8 @@
     "16/11",
     "23/11",
     "30/11",
-    "07/12"
+    "07/12",
+    "14/12"
    ],
    "panier_semaine": [
     10622,
@@ -778,22 +789,23 @@
     7875,
     7689,
     16613,
-    19402
+    19402,
+    2650
    ],
-   "panier_moyen": 12200,
+   "panier_moyen": 11784,
    "periodes": [
     "Novembre (6–28)",
-    "1–12 déc."
+    "1–14 déc."
    ],
    "frais": [
     12000,
-    11342
+    12342
    ],
    "depenses": [
     13155,
-    11300
+    12500
    ],
-   "payeurs": 16,
+   "payeurs": 17,
    "recurrents": 3
   },
   "clients": {
@@ -855,7 +867,7 @@
     "cmd_recurrents": 40
    },
    "appli": 28,
-   "nouveaux_formulaire": 10,
+   "nouveaux_formulaire": 11,
    "acquisition_mois": [
     5,
     2,
@@ -863,7 +875,7 @@
     7,
     0,
     5,
-    4
+    5
    ],
    "retention_pct": [
     null,
@@ -3060,6 +3072,27 @@
    "marge_livraison_fcfa": 600,
    "incident": "",
    "commentaire": ""
+  },
+  {
+   "commande_id": "f-20261214151452",
+   "source": "formulaire",
+   "date": "2026-12-14",
+   "heure": "15:14",
+   "semaine_lundi": "2026-12-14",
+   "mois": "2026-12",
+   "client_id": "K201290",
+   "statut": "livree",
+   "paiement": "paye",
+   "mode_paiement": "",
+   "articles": null,
+   "parrainage": "",
+   "agent": "Jeff",
+   "montant_fcfa": 2650,
+   "frais_livraison_fcfa": 1000,
+   "depense_livraison_fcfa": 1200,
+   "marge_livraison_fcfa": -200,
+   "incident": "",
+   "commentaire": "RAS"
   }
  ],
  "recettes_lignes": [
@@ -4002,6 +4035,19 @@
    "recettes_connues_fcfa": 0,
    "premiere_commande": "",
    "derniere_commande": "",
+   "recurrent": "non"
+  },
+  {
+   "client_id": "K201290",
+   "type": "tel",
+   "nom": "",
+   "alias": "",
+   "sources": "formulaire",
+   "commandes": 1,
+   "achats_payes": 1,
+   "recettes_connues_fcfa": 2650,
+   "premiere_commande": "2026-12-14",
+   "derniere_commande": "2026-12-14",
    "recurrent": "non"
   },
   {
